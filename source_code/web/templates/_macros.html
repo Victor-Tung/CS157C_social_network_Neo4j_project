@@ -1,0 +1,64 @@
+{# Reusable pieces: icons, avatars, user rows and follow buttons. #}
+
+{% macro icon(name, size=20) -%}
+<svg class="icon" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- if name == 'home' %}<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>
+{%- elif name == 'search' %}<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+{%- elif name == 'explore' %}<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>
+{%- elif name == 'people' %}<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6.5 6.5 0 0 1 3.5 6"/>
+{%- elif name == 'suggested' %}<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>
+{%- elif name == 'connections' %}<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>
+{%- elif name == 'logout' %}<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/>
+{%- elif name == 'edit' %}<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>
+{%- elif name == 'arrow' %}<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+{%- elif name == 'mail' %}<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
+{%- endif %}
+</svg>
+{%- endmacro %}
+
+{% macro avatar(name, username, size='md') -%}
+<span class="avatar avatar-{{ size }}" style="--h: {{ username | hue }}">{{ name | initials }}</span>
+{%- endmacro %}
+
+{% macro follow_button(username) -%}
+{% if username == me %}
+  <span class="chip">You</span>
+{% elif username in following %}
+  <form method="post" action="{{ url_for('unfollow') }}">
+    <input type="hidden" name="username" value="{{ username }}">
+    <input type="hidden" name="next" value="{{ request.full_path }}">
+    <button class="btn btn-ghost btn-sm" type="submit">Following</button>
+  </form>
+{% else %}
+  <form method="post" action="{{ url_for('follow') }}">
+    <input type="hidden" name="username" value="{{ username }}">
+    <input type="hidden" name="next" value="{{ request.full_path }}">
+    <button class="btn btn-primary btn-sm" type="submit">Follow</button>
+  </form>
+{% endif %}
+{%- endmacro %}
+
+{% macro user_row(user, meta=none, rank=none) -%}
+<li class="user-row">
+  {% if rank %}<span class="rank">{{ rank }}</span>{% endif %}
+  <a class="user-link" href="{{ url_for('user_profile', username=user.username) }}">
+    {{ avatar(user.name, user.username) }}
+    <span class="user-text">
+      <span class="user-name">{{ user.name }}</span>
+      <span class="user-handle">@{{ user.username }}{% if meta %} · {{ meta }}{% endif %}</span>
+    </span>
+  </a>
+  {{ follow_button(user.username) }}
+</li>
+{%- endmacro %}
+
+{% macro user_list(users, empty_message) -%}
+{% if users %}
+  <ul class="user-list">
+    {% for user in users %}{{ user_row(user) }}{% endfor %}
+  </ul>
+{% else %}
+  <p class="empty">{{ empty_message }}</p>
+{% endif %}
+{%- endmacro %}

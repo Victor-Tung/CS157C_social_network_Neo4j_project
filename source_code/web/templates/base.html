@@ -1,0 +1,84 @@
+{% import '_macros.html' as ui with context %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}InstaGraph{% endblock %} · InstaGraph</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <span class="blob blob-1"></span><span class="blob blob-2"></span>
+    <span class="blob blob-3"></span><span class="blob blob-4"></span>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="toasts">
+        {% for category, message in messages %}
+          <div class="toast glass toast-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% if me %}
+  <div class="shell">
+    <nav class="rail glass" aria-label="Main">
+      {% set nav = [('home', 'home', 'My profile'), ('search', 'search', 'Search'),
+                    ('explore', 'explore', 'Explore'), ('suggested', 'suggested', 'Suggested for you'),
+                    ('people', 'people', 'All accounts'), ('connections', 'connections', 'Connections')] %}
+      {% for endpoint, icon_name, label in nav %}
+        <a class="rail-btn {% if active == endpoint %}is-active{% endif %}" href="{{ url_for(endpoint) }}"
+           title="{{ label }}" aria-label="{{ label }}">{{ ui.icon(icon_name) }}</a>
+      {% endfor %}
+      <form method="post" action="{{ url_for('logout') }}">
+        <button class="rail-btn" title="Log out" aria-label="Log out">{{ ui.icon('logout') }}</button>
+      </form>
+    </nav>
+
+    <div class="window glass">
+      <main class="main">
+        <header class="topbar">
+          <a class="logo" href="{{ url_for('home') }}">InstaGraph</a>
+          <form class="search-pill" action="{{ url_for('search') }}" method="get" role="search">
+            {{ ui.icon('search', 16) }}
+            <input name="q" placeholder="Search people" value="{{ query or '' }}" aria-label="Search people">
+          </form>
+          <a class="me-pill" href="{{ url_for('home') }}">{{ ui.avatar(me, me, 'sm') }}<span>@{{ me }}</span></a>
+        </header>
+        <div class="content">{% block content %}{% endblock %}</div>
+      </main>
+
+      <aside class="side">
+        <section>
+          <div class="side-head">
+            <h2>Suggested for you</h2>
+            <a class="btn btn-ghost btn-xs" href="{{ url_for('suggested') }}">View all</a>
+          </div>
+          {% if sidebar_suggestions %}
+            <ul class="user-list compact">
+              {% for user in sidebar_suggestions %}
+                {{ ui.user_row(user, meta=user.mutualPaths ~ ' mutual') }}
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="empty">Follow a few accounts to get suggestions. Try <a href="{{ url_for('explore') }}">Explore</a>.</p>
+          {% endif %}
+        </section>
+        <section class="side-card">
+          <div class="side-head"><h2>How you're connected</h2></div>
+          <form class="stack" action="{{ url_for('connections') }}" method="get">
+            <input class="field" name="to" placeholder="@username" aria-label="Username to connect to">
+            <button class="btn btn-ghost btn-sm" type="submit">Find path {{ ui.icon('arrow', 14) }}</button>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </div>
+  {% else %}
+    <div class="auth">{% block auth %}{% endblock %}</div>
+  {% endif %}
+</body>
+</html>

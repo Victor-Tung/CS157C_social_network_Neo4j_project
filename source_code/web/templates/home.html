@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as ui with context %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<section class="profile card">
+  {{ ui.avatar(profile.name, profile.username, 'xl') }}
+  <div class="profile-body">
+    <div class="profile-top">
+      <div>
+        <h1>{{ profile.name }}</h1>
+        <p class="handle">@{{ profile.username }}</p>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('edit_profile') }}">{{ ui.icon('edit', 14) }} Edit profile</a>
+    </div>
+    <p class="muted email">{{ ui.icon('mail', 14) }} {{ profile.email }}</p>
+    {% if profile.bio %}<p class="bio">{{ profile.bio }}</p>{% endif %}
+    <div class="stats">
+      <a href="{{ url_for('home', tab='followers') }}"><strong>{{ profile.followers }}</strong> followers</a>
+      <a href="{{ url_for('home', tab='following') }}"><strong>{{ profile.following }}</strong> following</a>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs">
+  <a class="tab {% if tab == 'following' %}is-active{% endif %}" href="{{ url_for('home', tab='following') }}">Following · {{ profile.following }}</a>
+  <a class="tab {% if tab == 'followers' %}is-active{% endif %}" href="{{ url_for('home', tab='followers') }}">Followers · {{ profile.followers }}</a>
+</nav>
+{% if tab == 'following' %}
+  {{ ui.user_list(users, "You don't follow anyone yet.") }}
+{% else %}
+  {{ ui.user_list(users, "No followers yet.") }}
+{% endif %}
+{% endblock %}

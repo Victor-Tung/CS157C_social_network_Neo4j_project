@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as ui with context %}
+{% block title %}Suggested for you{% endblock %}
+{% block content %}
+<h1 class="page-title">Suggested for you</h1>
+<p class="muted lead">People followed by accounts you follow.</p>
+{% if users %}
+  <ul class="user-list">
+    {% for user in users %}
+      {{ ui.user_row(user, meta='via ' ~ user.mutualPaths ~ (' account' if user.mutualPaths == 1 else ' accounts') ~ ' you follow') }}
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="empty">No suggestions yet. Follow a few accounts from <a href="{{ url_for('explore') }}">Explore</a> first.</p>
+{% endif %}
+{% endblock %}

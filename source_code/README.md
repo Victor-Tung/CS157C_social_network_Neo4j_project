@@ -53,6 +53,17 @@ python data/load_data.py --reset   # constraints + indexes, then loads the CSVs
 python main.py
 ```
 
+### Web UI (optional)
+
+The same features are also available in a browser:
+
+```bash
+python web/app.py                  # then open http://127.0.0.1:5000
+```
+
+The web UI calls the same services and queries as the console app (`web/` → `services`
+→ `repository`). Set `FLASK_SECRET_KEY` in `.env` so logins survive a server restart.
+
 ### Demo accounts
 
 | Username | Password |
@@ -92,7 +103,8 @@ main.py              entry point, menu loops, error handling
 db.py                Neo4j driver and query helper (settings from .env)
 repository.py        every Cypher query, grouped by use case (# UC-n)
 services/            input checks and business rules, one module per area
-ui/menus.py          prompts and printed tables
+ui/menus.py          console prompts and printed tables
+web/                 optional Flask web UI (app.py, templates/, static/style.css)
 data/                schema.cypher, prepare_data.py, load_data.py
 ```
 

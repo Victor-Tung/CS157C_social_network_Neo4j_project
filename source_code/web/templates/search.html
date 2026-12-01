@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as ui with context %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<h1 class="page-title">Search</h1>
+<form class="search-big" method="get">
+  {{ ui.icon('search', 18) }}
+  <input name="q" value="{{ query }}" placeholder="Name or username" autofocus aria-label="Name or username">
+  <button class="btn btn-primary btn-sm" type="submit">Search</button>
+</form>
+{% if users is not none %}
+  <p class="muted lead">{{ users | length }} result{{ '' if users | length == 1 else 's' }} for "{{ query }}"</p>
+  {{ ui.user_list(users, "No one matches that name or username.") }}
+{% endif %}
+{% endblock %}

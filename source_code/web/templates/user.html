@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as ui with context %}
+{% block title %}@{{ profile.username }}{% endblock %}
+{% block content %}
+<section class="profile card">
+  {{ ui.avatar(profile.name, profile.username, 'xl') }}
+  <div class="profile-body">
+    <div class="profile-top">
+      <div>
+        <h1>{{ profile.name }}</h1>
+        <p class="handle">@{{ profile.username }}</p>
+      </div>
+      {{ ui.follow_button(profile.username) }}
+    </div>
+    {% if profile.bio %}<p class="bio">{{ profile.bio }}</p>{% endif %}
+    <div class="stats">
+      <span><strong>{{ profile.followers }}</strong> followers</span>
+      <span><strong>{{ profile.following }}</strong> following</span>
+    </div>
+    {% if profile.username != me %}
+    <div class="row-start">
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('connections', to=profile.username) }}">{{ ui.icon('connections', 14) }} How you're connected</a>
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('connections', b=profile.username) }}">{{ ui.icon('people', 14) }} Followed by both</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -37,3 +37,8 @@ def mutual_follows(user_a, user_b):
     if user_a == user_b:
         raise AppError("Please enter two different usernames.")
     return user_a, user_b, repository.get_mutual_follows(user_a, user_b)
+
+
+def following_usernames(username):
+    """UC-5/UC-6 helper for the web UI: set of usernames that username follows."""
+    return {user["username"] for user in repository.get_following(username)}

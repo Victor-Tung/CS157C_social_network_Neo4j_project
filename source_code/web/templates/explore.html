@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as ui with context %}
+{% block title %}Explore{% endblock %}
+{% block content %}
+<h1 class="page-title">Explore</h1>
+<p class="muted lead">The most-followed accounts on InstaGraph.</p>
+<ul class="user-list">
+  {% for user in users %}
+    {{ ui.user_row(user, meta='{:,}'.format(user.followers) ~ ' followers', rank=loop.index) }}
+  {% endfor %}
+</ul>
+{% endblock %}

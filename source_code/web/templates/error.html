@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Something went wrong{% endblock %}
+{% block auth %}
+<div class="auth-card glass">
+  <h1 class="logo logo-lg">InstaGraph</h1>
+  <p>{{ message }}</p>
+  <a class="btn btn-ghost" href="{{ url_for('home') }}">Try again</a>
+</div>
+{% endblock %}
+{% block content %}<div class="card"><p>{{ message }}</p></div>{% endblock %}

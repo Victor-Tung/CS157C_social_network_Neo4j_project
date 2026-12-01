@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Log in{% endblock %}
+{% block auth %}
+<div class="auth-card glass">
+  <h1 class="logo logo-lg">InstaGraph</h1>
+  <p class="muted">See who's connected to whom.</p>
+  <form class="stack" method="post">
+    <input class="field" name="username" placeholder="Username" value="{{ username }}" autocomplete="username" required>
+    <input class="field" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="btn btn-primary btn-block" type="submit">Log in</button>
+  </form>
+  <p class="muted small">New here? <a href="{{ url_for('signup') }}">Create an account</a></p>
+</div>
+{% endblock %}

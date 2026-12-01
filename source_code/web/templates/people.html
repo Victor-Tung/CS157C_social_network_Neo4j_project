@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as ui with context %}
+{% block title %}All accounts{% endblock %}
+{% block content %}
+<h1 class="page-title">All accounts</h1>
+{{ ui.user_list(users, "No accounts yet.") }}
+<nav class="pager">
+  {% if page > 1 %}<a class="btn btn-ghost btn-sm" href="{{ url_for('people', page=page - 1) }}">← Previous</a>{% else %}<span></span>{% endif %}
+  <span class="muted small">Page {{ page }} of {{ pages }}</span>
+  {% if page < pages %}<a class="btn btn-ghost btn-sm" href="{{ url_for('people', page=page + 1) }}">Next →</a>{% else %}<span></span>{% endif %}
+</nav>
+{% endblock %}

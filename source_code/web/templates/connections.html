@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as ui with context %}
+{% block title %}Connections{% endblock %}
+{% block content %}
+<h1 class="page-title">Connections</h1>
+
+<section class="card">
+  <h2>How you're connected</h2>
+  <p class="muted small">Shortest chain of follows from one person to another, up to {{ max_hops }} hops.</p>
+  <form class="inline-form" method="get">
+    <input class="field" name="from" value="{{ args.get('from', '') }}" placeholder="From (blank = you)">
+    <span class="muted">{{ ui.icon('arrow', 16) }}</span>
+    <input class="field" name="to" value="{{ args.get('to', '') }}" placeholder="To @username" required>
+    <button class="btn btn-primary btn-sm" type="submit">Find path</button>
+  </form>
+  {% if path_checked %}
+    {% if path %}
+      {% set usernames, hops = path %}
+      <div class="path">
+        {% for username in usernames %}
+          <a class="path-node" href="{{ url_for('user_profile', username=username) }}">
+            {{ ui.avatar(username, username) }}<span>@{{ username }}</span>
+          </a>
+          {% if not loop.last %}<span class="path-arrow">{{ ui.icon('arrow', 18) }}</span>{% endif %}
+        {% endfor %}
+      </div>
+      <p class="degrees"><strong>{{ hops }}</strong> degree{{ '' if hops == 1 else 's' }} of separation</p>
+    {% else %}
+      <p class="empty">No connection found within {{ max_hops }} hops.</p>
+    {% endif %}
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Followed by both</h2>
+  <p class="muted small">Accounts that both people follow.</p>
+  <form class="inline-form" method="get">
+    <input class="field" name="a" value="{{ args.get('a', '') }}" placeholder="First (blank = you)">
+    <span class="muted">&amp;</span>
+    <input class="field" name="b" value="{{ args.get('b', '') }}" placeholder="Second @username" required>
+    <button class="btn btn-primary btn-sm" type="submit">Compare</button>
+  </form>
+  {% if mutual %}
+    <p class="muted lead">{{ mutual.users | length }} account{{ '' if mutual.users | length == 1 else 's' }} followed by both @{{ mutual.a }} and @{{ mutual.b }}</p>
+    {{ ui.user_list(mutual.users, "They don't follow any of the same accounts.") }}
+  {% endif %}
+</section>
+{% endblock %}
