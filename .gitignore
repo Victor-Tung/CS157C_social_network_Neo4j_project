@@ -1,0 +1,20 @@
+# Secrets and local config
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Generated and raw data (rebuild with data/prepare_data.py)
+source_code/data/raw/
+source_code/data/*.csv
+
+# Submission build output
+project.zip
