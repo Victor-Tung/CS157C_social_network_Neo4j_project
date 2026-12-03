@@ -31,31 +31,38 @@ SNAP_USER_PASSWORD = "password123"
 DEMO_PASSWORD = "demo1234"
 
 # Demo accounts and their follows, designed so each use case has a clean example:
-#   UC-9:  alice -> bob -> carol and alice -> dave -> carol
-#          (carol is alice's top suggestion, reached by 2 paths)
-#   UC-8:  alice and erin both follow dave
-#   UC-13: alice -> (bob or dave) -> carol -> erin is the shortest path (3 hops);
-#          nobody outside the demos follows alice, so erin -> alice has no path
+#   UC-7:  alice follows bob and carol; bob and zoe follow alice
+#   UC-8:  alice and zoe both follow bob and carol
+#   UC-9:  alice -> bob -> dave and alice -> carol -> dave (dave listed once),
+#          alice -> carol -> erin; nobody else is two hops from alice
+#   UC-13: alice -> bob/carol -> dave -> frank is the shortest path (3 hops);
+#          frank follows no demo user and SNAP users never follow demo users,
+#          so frank -> alice has no path
 DEMO_USERS = [
-    ("demo_alice", "Alice Rivera", "Coffee, film cameras and long walks."),
-    ("demo_bob", "Bob Nguyen", "Backend dev. Graph databases fan."),
-    ("demo_carol", "Carol Smith", "Travel photos from 30+ countries."),
-    ("demo_dave", "Dave Okafor", "Runner. Weekend baker."),
-    ("demo_erin", "Erin Park", "Design student at SJSU."),
+    ("alice", "Alice Rivera", "Coffee, film cameras and long walks."),
+    ("bob", "Bob Nguyen", "Backend dev. Graph databases fan."),
+    ("carol", "Carol Smith", "Travel photos from 30+ countries."),
+    ("dave", "Dave Okafor", "Runner. Weekend baker."),
+    ("erin", "Erin Park", "Design student at SJSU."),
+    ("frank", "Frank Ito", "Jazz, ramen and late-night coding."),
+    ("zoe", "Zoe Martin", "Plant mom. Bookworm."),
 ]
 DEMO_FOLLOWS = [
-    ("demo_alice", "demo_bob"),
-    ("demo_bob", "demo_alice"),
-    ("demo_bob", "demo_carol"),
-    ("demo_carol", "demo_erin"),
-    ("demo_alice", "demo_dave"),
-    ("demo_dave", "demo_carol"),
-    ("demo_erin", "demo_dave"),
+    ("alice", "bob"),
+    ("alice", "carol"),
+    ("bob", "alice"),
+    ("zoe", "alice"),
+    ("zoe", "bob"),
+    ("zoe", "carol"),
+    ("bob", "dave"),
+    ("carol", "dave"),
+    ("carol", "erin"),
+    ("dave", "frank"),
 ]
 # These demo users also follow a few popular SNAP users (outgoing only, so the
-# demo paths above stay the shortest ones). Alice follows only demo users so
-# her suggestions stay short and readable.
-DEMO_USERS_FOLLOWING_SNAP = ["demo_bob", "demo_carol", "demo_dave", "demo_erin"]
+# demo paths above stay the shortest ones). Alice, bob and carol follow only
+# demo users so alice's suggestions are exactly dave and erin.
+DEMO_USERS_FOLLOWING_SNAP = ["dave", "erin", "frank", "zoe"]
 DEMO_SNAP_FOLLOWS_PER_USER = 3
 
 

@@ -43,7 +43,7 @@ python data/prepare_data.py          # writes users.csv + follows.csv
 python data/load_data.py --reset     # constraints, indexes, data
 ```
 
-You should see **3,005 User nodes and 35,096 FOLLOWS relationships**.
+You should see **3,007 User nodes and 35,099 FOLLOWS relationships**.
 
 Run either app:
 
@@ -58,8 +58,8 @@ python web/app.py                    # web: http://127.0.0.1:5000
 
 ## How to test
 
-Log in as **`demo_alice` / `demo1234`** for most tests. The demo accounts
-(`demo_alice`, `demo_bob`, `demo_carol`, `demo_dave`, `demo_erin`, all with password `demo1234`)
+Log in as **`alice` / `demo1234`** for most tests. The demo accounts
+(`alice`, `bob`, `carol`, `dave`, `erin`, `frank`, `zoe`, all with password `demo1234`)
 are wired so every use case has a clear result. Any SNAP user (e.g. `courtney.smith`) can
 log in with `password123`.
 
@@ -68,21 +68,21 @@ expected results below match.
 
 | Use case | Logged in as | Try this | Expected result |
 | --- | --- | --- | --- |
-| UC-1 Sign up | (logged out) | Create an account; then try username `demo_bob` | Success; then "already taken" error |
-| UC-2 Log in | (logged out) | `demo_alice` with a wrong password, then `demo1234` | "Invalid username or password", then logged in |
-| UC-3 My profile | demo_alice | Open My profile | Name, @username, email, bio, 1 follower, 2 following; no password |
-| UC-4 Edit profile | demo_alice | Change name / email / bio | Changes show on the profile; username can't be edited |
-| UC-5 Follow | demo_alice | Follow `demo_carol` from Suggested | "You now follow @demo_carol" |
-| UC-5 errors | demo_alice | **Console:** follow `demo_bob`, then `demo_alice` | "Already follow" / "can't follow yourself" |
-| UC-6 Unfollow | demo_alice | Unfollow `demo_carol`, then try again | Success; then "You don't follow" error |
-| UC-7 Following / Followers | demo_alice | Profile tabs (web) or option 3 (console) | Following: bob, dave · Followers: bob |
-| UC-8 Followed by both | demo_alice | Compare with `demo_erin` | `demo_dave` |
-| UC-9 Suggested for you | demo_alice | Open Suggested **before** following carol | `demo_carol` on top (2 mutual) |
-| UC-10 All accounts | anyone | Page through the list | Every user, including yourself |
-| UC-11 Search | anyone | Search `alic` | Partial, case-insensitive matches on name or username |
-| UC-12 Explore | anyone | Open Explore | `leah.vaughn` first with 3,000 followers |
-| UC-13 Path found | demo_alice | Path to `demo_erin` | 3 degrees of separation |
-| UC-13 No path | demo_alice | From `demo_erin` to `demo_alice` | "No connection found within 4 hops" |
+| UC-1 Sign up | (logged out) | Create an account; then the same username again | Success; then "already taken" error |
+| UC-2 Log in | (logged out) | `alice` / `demo1234`; then a wrong password | Logged in; then "Invalid username or password" |
+| UC-3 My profile | alice | Open My profile | Name, @username, email, bio, 2 followers, 2 following; no password |
+| UC-4 Edit profile | alice | Change name / email / bio | Changes show on the profile; username unchanged |
+| UC-5 Follow | alice | Follow `dave` from Suggested | "You now follow @dave" |
+| UC-5 errors | alice | Follow `alice`, then `bob` (console option, or web All accounts → Follow by username) | "can't follow yourself" / "already follow" |
+| UC-6 Unfollow | alice | Unfollow `dave`, then view Following | dave is gone from the list |
+| UC-7 Following / Followers | alice | Profile tabs (web) or option 3 (console) | Following: bob, carol · Followers: bob, zoe |
+| UC-8 Followed by both | alice | Compare `alice` and `zoe` | bob and carol |
+| UC-9 Suggested for you | alice | Open Suggested **before** following dave | dave (once, 2 paths) and erin |
+| UC-10 All accounts | `aaron.chandler` / `password123` | First page | Name + username; the logged-in user is first |
+| UC-11 Search | anyone | Search `okaf` (name only), then `smith2` (username only) | Dave Okafor; then the `*.smith2` users |
+| UC-12 Explore | anyone | Open Explore | Ranked by follower count, highest first |
+| UC-13 Path found | alice | From `alice` to `frank` | alice → bob → dave → frank, 3 degrees |
+| UC-13 No path | alice | From `frank` to `alice` | "No connection found within 4 hops" |
 
 Also try bad input anywhere: empty fields, unknown usernames, a bad email, or an invalid
 menu number. The app should show a message and never crash.
@@ -120,7 +120,7 @@ paste into the report, is in `repository.py` under its `# UC-n` heading.
 - [ ] Run `python data/load_data.py --reset` first.
 - [ ] One labelled screenshot per use case **from our app** (web or console), not Neo4j Browser.
 - [ ] No passwords or password hashes visible in any screenshot.
-- [ ] Take UC-9 (Suggested) **before** UC-5 (Follow carol), since following changes the suggestions.
+- [ ] Take UC-9 (Suggested) **before** UC-5 (Follow dave), since following changes the suggestions.
 
 ### Report (`report.pdf`)
 - [ ] **Section A:** every member's name and email.
@@ -128,7 +128,7 @@ paste into the report, is in `repository.py` under its `# UC-n` heading.
       (`userId`, `username`, `name`, `email`, `passwordHash`, `bio`, `createdAt`, `source`),
       constraints and indexes (`data/schema.cypher`).
 - [ ] **Section C:** dataset: SNAP ego-Twitter, URL, sampling steps, final counts
-      (3,005 users / 35,096 follows), which data is real vs synthetic, and the loading
+      (3,007 users / 35,099 follows), which data is real vs synthetic, and the loading
       queries from `data/load_data.py`. Most of this is in `source_code/README.md`.
       Note that all SNAP-sampled users share one demo password.
 - [ ] **Section D:** for each of UC-1 to UC-13: number + title, screenshot, the Cypher

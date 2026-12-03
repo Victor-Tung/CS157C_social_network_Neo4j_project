@@ -44,8 +44,8 @@ python data/load_data.py --reset   # constraints + indexes, then loads the CSVs
   duplicate edges are dropped.
 - **Real data:** user IDs (`userId`) and follow edges of `source = 'snap'` users.
 - **Synthetic data:** every name, username, email, bio and `createdAt` (generated
-  with Faker), all passwords, and 5 demo accounts (`source = 'synthetic'`).
-- **Final size:** 3,005 `User` nodes and 35,096 `FOLLOWS` relationships.
+  with Faker), all passwords, and 7 demo accounts (`source = 'synthetic'`).
+- **Final size:** 3,007 `User` nodes and 35,099 `FOLLOWS` relationships.
 
 ## Run the app
 
@@ -68,15 +68,16 @@ The web UI calls the same services and queries as the console app (`web/` → `s
 
 | Username | Password |
 | --- | --- |
-| `demo_alice`, `demo_bob`, `demo_carol`, `demo_dave`, `demo_erin` | `demo1234` |
+| `alice`, `bob`, `carol`, `dave`, `erin`, `frank`, `zoe` | `demo1234` |
 | any SNAP-sampled user (e.g. `courtney.smith`) | `password123` |
 
 They are wired so each use case has a clear example:
 
-- **Suggested for you** (as `demo_alice`): `demo_carol` is the top suggestion (2 paths).
-- **Followed by both** `demo_alice` and `demo_erin`: `demo_dave`.
-- **How you're connected:** `demo_alice` → `demo_erin` is 3 hops;
-  `demo_erin` → `demo_alice` has no connection within 4 hops.
+- **Following / Followers** (as `alice`): following bob and carol; followed by bob and zoe.
+- **Followed by both** `alice` and `zoe`: bob and carol.
+- **Suggested for you** (as `alice`): dave (listed once, reached by 2 paths) and erin.
+- **How you're connected:** `alice` → `frank` is 3 hops;
+  `frank` → `alice` has no connection within 4 hops.
 
 ## Use cases and menu
 

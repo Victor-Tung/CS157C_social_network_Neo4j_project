@@ -3,6 +3,11 @@
 {% block title %}All accounts{% endblock %}
 {% block content %}
 <h1 class="page-title">All accounts</h1>
+<form class="inline-form" method="post" action="{{ url_for('follow') }}">
+  <input class="field" name="username" placeholder="Follow by username, e.g. @carol" aria-label="Username to follow" required>
+  <input type="hidden" name="next" value="{{ request.full_path }}">
+  <button class="btn btn-primary btn-sm" type="submit">Follow</button>
+</form>
 {{ ui.user_list(users, "No accounts yet.") }}
 <nav class="pager">
   {% if page > 1 %}<a class="btn btn-ghost btn-sm" href="{{ url_for('people', page=page - 1) }}">← Previous</a>{% else %}<span></span>{% endif %}
